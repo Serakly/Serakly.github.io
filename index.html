@@ -4,48 +4,131 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>like · Serakly</title>
-<meta name="description" content="like / Serakly 的个人主页：AI、实用工具、科技与效率工作流。">
+<meta name="description" content="like / Serakly 的个人主页：AI、实用工具、科技与效率工作流。加油，一直在路上。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230b1e3a'/%3E%3Ctext x='50' y='68' font-size='56' font-family='Arial' font-weight='bold' fill='%237db4ff' text-anchor='middle'%3EL%3C/text%3E%3C/svg%3E">
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
-  :root{--ink:#10233f;--muted:#5b6b82;--blue:#2f6fed;--sky:#e8f1fd;--card:#ffffff;--line:#dbe6f5}
-  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);
-       background:linear-gradient(160deg,#eef5ff 0%,#f7fbff 55%,#e6f0fe 100%);min-height:100vh;
-       display:flex;align-items:center;justify-content:center;padding:24px}
-  main{width:min(760px,100%)}
-  .hero{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:48px 44px;
-        box-shadow:0 24px 60px rgba(47,111,237,.14)}
-  .badge{display:inline-block;background:var(--sky);color:var(--blue);font-size:13px;font-weight:700;
-         letter-spacing:.14em;padding:6px 14px;border-radius:999px;margin-bottom:22px}
-  h1{font-size:clamp(44px,8vw,72px);line-height:1.05;letter-spacing:-.02em}
-  h1 .aka{color:var(--blue)}
-  .tagline{margin-top:16px;font-size:clamp(17px,2.6vw,21px);color:var(--muted);line-height:1.7}
-  .tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
-  .tags span{border:1.5px solid var(--line);border-radius:999px;padding:8px 16px;font-size:15px;font-weight:600;background:#fbfdff}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:18px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
-  .card h2{font-size:17px;margin-bottom:8px}
-  .card p{font-size:14.5px;color:var(--muted);line-height:1.65}
-  footer{margin-top:22px;text-align:center;color:var(--muted);font-size:13.5px}
+  :root{
+    --ink:#0b1e3a;--ink2:#132c52;--muted:#5b6b82;--blue:#2f6fed;--sky:#7db4ff;
+    --pale:#e8f1fd;--card:#ffffff;--line:#dbe6f5;
+  }
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    color:var(--ink);min-height:100vh;padding:28px 20px 36px;
+    background:
+      radial-gradient(900px 520px at 85% -10%,rgba(125,180,255,.45),transparent 60%),
+      radial-gradient(700px 480px at -10% 30%,rgba(47,111,237,.16),transparent 60%),
+      linear-gradient(165deg,#eef5ff 0%,#f8fbff 55%,#e4effe 100%);
+    background-attachment:fixed;
+  }
+  main{width:min(820px,100%);margin:0 auto}
+  @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+  @keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(-26px,18px)}}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.15}}
+  .hero{
+    position:relative;overflow:hidden;border-radius:32px;color:#fff;
+    padding:56px 48px 48px;animation:rise .7s ease both;
+    background:linear-gradient(140deg,#0b1e3a 0%,#132c52 55%,#1d4480 100%);
+    box-shadow:0 30px 70px rgba(11,30,58,.35);
+  }
+  .hero::before,.hero::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+  .hero::before{width:420px;height:420px;right:-140px;top:-180px;
+    background:radial-gradient(circle,rgba(125,180,255,.55),transparent 65%);animation:drift 9s ease-in-out infinite}
+  .hero::after{width:300px;height:300px;left:-120px;bottom:-170px;
+    background:radial-gradient(circle,rgba(47,111,237,.5),transparent 65%);animation:drift 12s ease-in-out infinite reverse}
+  .hero>*{position:relative;z-index:1}
+  .badge{display:inline-flex;align-items:center;gap:8px;background:rgba(125,180,255,.16);
+    border:1px solid rgba(125,180,255,.45);color:#bcd8ff;font-size:13px;font-weight:700;
+    letter-spacing:.16em;padding:7px 16px;border-radius:999px;margin-bottom:26px}
+  .badge i{width:8px;height:8px;border-radius:50%;background:#4ade80;animation:blink 2.2s infinite}
+  h1{font-size:clamp(46px,8.5vw,78px);line-height:1.05;letter-spacing:-.02em;font-weight:800}
+  h1 .aka{background:linear-gradient(90deg,#7db4ff,#bcd8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .tagline{margin-top:18px;font-size:clamp(17px,2.6vw,21px);line-height:1.75;color:#c9dcf7;max-width:34em}
+  .tagline b{color:#fff}
+  .tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+  .tags span{border:1px solid rgba(188,216,255,.4);background:rgba(255,255,255,.07);
+    border-radius:999px;padding:8px 17px;font-size:15px;font-weight:600;color:#e8f1fd;
+    transition:transform .25s ease,background .25s ease}
+  .tags span:hover{transform:translateY(-3px);background:rgba(125,180,255,.25)}
+  .links{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+  .links a{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:700;
+    font-size:15.5px;padding:13px 24px;border-radius:999px;transition:transform .25s ease,box-shadow .25s ease}
+  .links a:hover{transform:translateY(-3px)}
+  .links .primary{background:#fff;color:var(--ink);box-shadow:0 12px 28px rgba(0,0,0,.28)}
+  .links .ghost{border:1.5px solid rgba(188,216,255,.55);color:#e8f1fd}
+  .links svg{width:18px;height:18px;fill:currentColor}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:18px}
+  .card{background:rgba(255,255,255,.88);backdrop-filter:blur(8px);border:1px solid var(--line);
+    border-radius:24px;padding:26px 24px;animation:rise .7s ease both;
+    transition:transform .3s ease,box-shadow .3s ease}
+  .card:nth-child(2){animation-delay:.12s}.card:nth-child(3){animation-delay:.24s}
+  .card:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(47,111,237,.18)}
+  .card .icon{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;
+    background:var(--pale);font-size:23px;margin-bottom:16px}
+  .card h2{font-size:18px;margin-bottom:9px}
+  .card p{font-size:14.5px;color:var(--muted);line-height:1.7}
+  .now{margin-top:18px;border-radius:24px;padding:26px 28px;background:var(--ink);color:#dbe9fd;
+    display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between;
+    animation:rise .7s .3s ease both}
+  .now h2{font-size:16px;color:#fff;letter-spacing:.06em}
+  .now p{font-size:14.5px;line-height:1.7;margin-top:5px}
+  .now .domain{font-size:clamp(22px,4vw,30px);font-weight:800;color:#fff;letter-spacing:-.01em}
+  .now .domain span{color:var(--sky)}
+  footer{margin-top:26px;text-align:center;color:var(--muted);font-size:13.5px;line-height:1.8}
   footer b{color:var(--ink)}
-  @media (max-width:560px){.hero{padding:36px 26px}}
+  @media (max-width:560px){.hero{padding:40px 26px 36px}body{padding:18px 14px 28px}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <main>
   <section class="hero">
-    <span class="badge">LIKE · SERAKLY</span>
+    <span class="badge"><i></i>LIKE · SERAKLY · ONLINE</span>
     <h1>你好，我是 <span class="aka">like</span></h1>
-    <p class="tagline">折腾 AI 和实用工具，分享科技与效率工作流。<br>加油，一直在路上。</p>
+    <p class="tagline">折腾 <b>AI</b> 和<b>实用工具</b>，分享科技、羊毛与效率工作流。<br>加油，一直在路上。</p>
     <div class="tags">
       <span>AI</span><span>实用工具</span><span>科技</span><span>羊毛</span><span>效率工作流</span>
     </div>
+    <div class="links">
+      <a class="primary" href="https://github.com/Serakly" target="_blank" rel="noopener">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        GitHub
+      </a>
+      <a class="ghost" href="https://x.com/zero6889" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2.1h3.4l-7.4 8.5 8.7 11.5h-6.8l-5.3-7-6.1 7H2l7.9-9.1L1.5 2.1h7l4.8 6.4 5.6-6.4Zm-1.2 17.9h1.9L7.4 4H5.4l12.3 16Z"/></svg>
+        X · @zero6889
+      </a>
+    </div>
   </section>
+
   <section class="grid">
-    <div class="card"><h2>🤖 AI 折腾</h2><p>试新模型、新工具，把好用的玩法记下来分享。</p></div>
-    <div class="card"><h2>🛠 实用工具</h2><p>能真正省时间的软件和工作流，不堆噱头。</p></div>
-    <div class="card"><h2>🚀 一直在路上</h2><p>这个小站刚上线，内容会慢慢长出来。</p></div>
+    <div class="card">
+      <div class="icon">🤖</div>
+      <h2>AI 折腾</h2>
+      <p>试新模型、新工具，把真正好用的玩法记下来分享，不追热点，只留干货。</p>
+    </div>
+    <div class="card">
+      <div class="icon">🛠</div>
+      <h2>实用工具</h2>
+      <p>能真正省时间的软件和工作流。学生党预算有限，每一分钱都花在刀刃上。</p>
+    </div>
+    <div class="card">
+      <div class="icon">🚀</div>
+      <h2>一直在路上</h2>
+      <p>这个小站刚上线，内容会慢慢长出来。今天的折腾，就是明天的经验。</p>
+    </div>
   </section>
-  <footer><b>likeyu.me</b> · like / Serakly 的个人主页</footer>
+
+  <section class="now">
+    <div>
+      <h2>这个小站</h2>
+      <p>2026 年 12 月 30 日上线 · 免费域名 + GitHub Pages<br>没有备案，没有服务器账单，只有折腾的心。</p>
+    </div>
+    <div class="domain">likeyu<span>.me</span></div>
+  </section>
+
+  <footer><b>likeyu.me</b> · like / Serakly 的个人主页<br>AI | 实用工具 | 科技 | 羊毛 | 效率工作流</footer>
 </main>
 </body>
 </html>
