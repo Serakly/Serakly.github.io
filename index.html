@@ -2,134 +2,238 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>like · Serakly</title>
 <meta name="description" content="like / Serakly 的个人主页：AI、实用工具、科技与效率工作流。加油，一直在路上。">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230b1e3a'/%3E%3Ctext x='50' y='68' font-size='56' font-family='Arial' font-weight='bold' fill='%237db4ff' text-anchor='middle'%3EL%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='26' fill='%231d1d1f'/%3E%3Ctext x='50' y='69' font-size='56' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EL%3C/text%3E%3C/svg%3E">
 <style>
-  *{box-sizing:border-box;margin:0;padding:0}
-  :root{
-    --ink:#0b1e3a;--ink2:#132c52;--muted:#5b6b82;--blue:#2f6fed;--sky:#7db4ff;
-    --pale:#e8f1fd;--card:#ffffff;--line:#dbe6f5;
-  }
-  html{scroll-behavior:smooth}
-  body{
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
-    color:var(--ink);min-height:100vh;padding:28px 20px 36px;
-    background:
-      radial-gradient(900px 520px at 85% -10%,rgba(125,180,255,.45),transparent 60%),
-      radial-gradient(700px 480px at -10% 30%,rgba(47,111,237,.16),transparent 60%),
-      linear-gradient(165deg,#eef5ff 0%,#f8fbff 55%,#e4effe 100%);
-    background-attachment:fixed;
-  }
-  main{width:min(820px,100%);margin:0 auto}
-  @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-  @keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(-26px,18px)}}
-  @keyframes blink{0%,100%{opacity:1}50%{opacity:.15}}
-  .hero{
-    position:relative;overflow:hidden;border-radius:32px;color:#fff;
-    padding:56px 48px 48px;animation:rise .7s ease both;
-    background:linear-gradient(140deg,#0b1e3a 0%,#132c52 55%,#1d4480 100%);
-    box-shadow:0 30px 70px rgba(11,30,58,.35);
-  }
-  .hero::before,.hero::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
-  .hero::before{width:420px;height:420px;right:-140px;top:-180px;
-    background:radial-gradient(circle,rgba(125,180,255,.55),transparent 65%);animation:drift 9s ease-in-out infinite}
-  .hero::after{width:300px;height:300px;left:-120px;bottom:-170px;
-    background:radial-gradient(circle,rgba(47,111,237,.5),transparent 65%);animation:drift 12s ease-in-out infinite reverse}
-  .hero>*{position:relative;z-index:1}
-  .badge{display:inline-flex;align-items:center;gap:8px;background:rgba(125,180,255,.16);
-    border:1px solid rgba(125,180,255,.45);color:#bcd8ff;font-size:13px;font-weight:700;
-    letter-spacing:.16em;padding:7px 16px;border-radius:999px;margin-bottom:26px}
-  .badge i{width:8px;height:8px;border-radius:50%;background:#4ade80;animation:blink 2.2s infinite}
-  h1{font-size:clamp(46px,8.5vw,78px);line-height:1.05;letter-spacing:-.02em;font-weight:800}
-  h1 .aka{background:linear-gradient(90deg,#7db4ff,#bcd8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .tagline{margin-top:18px;font-size:clamp(17px,2.6vw,21px);line-height:1.75;color:#c9dcf7;max-width:34em}
-  .tagline b{color:#fff}
-  .tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
-  .tags span{border:1px solid rgba(188,216,255,.4);background:rgba(255,255,255,.07);
-    border-radius:999px;padding:8px 17px;font-size:15px;font-weight:600;color:#e8f1fd;
-    transition:transform .25s ease,background .25s ease}
-  .tags span:hover{transform:translateY(-3px);background:rgba(125,180,255,.25)}
-  .links{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
-  .links a{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:700;
-    font-size:15.5px;padding:13px 24px;border-radius:999px;transition:transform .25s ease,box-shadow .25s ease}
-  .links a:hover{transform:translateY(-3px)}
-  .links .primary{background:#fff;color:var(--ink);box-shadow:0 12px 28px rgba(0,0,0,.28)}
-  .links .ghost{border:1.5px solid rgba(188,216,255,.55);color:#e8f1fd}
-  .links svg{width:18px;height:18px;fill:currentColor}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:18px}
-  .card{background:rgba(255,255,255,.88);backdrop-filter:blur(8px);border:1px solid var(--line);
-    border-radius:24px;padding:26px 24px;animation:rise .7s ease both;
-    transition:transform .3s ease,box-shadow .3s ease}
-  .card:nth-child(2){animation-delay:.12s}.card:nth-child(3){animation-delay:.24s}
-  .card:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(47,111,237,.18)}
-  .card .icon{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;
-    background:var(--pale);font-size:23px;margin-bottom:16px}
-  .card h2{font-size:18px;margin-bottom:9px}
-  .card p{font-size:14.5px;color:var(--muted);line-height:1.7}
-  .now{margin-top:18px;border-radius:24px;padding:26px 28px;background:var(--ink);color:#dbe9fd;
-    display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between;
-    animation:rise .7s .3s ease both}
-  .now h2{font-size:16px;color:#fff;letter-spacing:.06em}
-  .now p{font-size:14.5px;line-height:1.7;margin-top:5px}
-  .now .domain{font-size:clamp(22px,4vw,30px);font-weight:800;color:#fff;letter-spacing:-.01em}
-  .now .domain span{color:var(--sky)}
-  footer{margin-top:26px;text-align:center;color:var(--muted);font-size:13.5px;line-height:1.8}
-  footer b{color:var(--ink)}
-  @media (max-width:560px){.hero{padding:40px 26px 36px}body{padding:18px 14px 28px}}
-  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#f5f5f7;--surface:#fff;--ink:#1d1d1f;--muted:#6e6e73;--faint:#aeaeb2;
+  --line:rgba(0,0,0,.08);--accent:#0066cc;--green:#34c759;
+  --r:28px;--spring:cubic-bezier(.34,1.45,.4,1);--ease:cubic-bezier(.25,.8,.25,1);
+}
+html,body{height:100%}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  background:var(--bg);color:var(--ink);overflow:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+/* living colour behind the glass — interest, kept quiet */
+.aurora{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+.aurora i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;will-change:transform}
+.aurora i:nth-child(1){width:52vmax;height:52vmax;right:-18vmax;top:-24vmax;background:#bcd8ff;animation:drift 16s ease-in-out infinite alternate}
+.aurora i:nth-child(2){width:40vmax;height:40vmax;left:-16vmax;bottom:-18vmax;background:#d8f3e3;animation:drift 20s ease-in-out infinite alternate-reverse}
+.aurora i:nth-child(3){width:26vmax;height:26vmax;left:38%;top:52%;background:#ffe9d6;opacity:.4;animation:drift 24s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(-6vmax,4vmax) scale(1.12)}}
+
+main{position:relative;height:100dvh;width:min(760px,100%);margin:0 auto;
+  padding:calc(20px + env(safe-area-inset-top)) 22px calc(104px + env(safe-area-inset-bottom));
+  display:flex;flex-direction:column}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;
+  font-size:13px;font-weight:600;color:var(--ink);white-space:nowrap;
+  background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.8);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 8px 24px rgba(0,0,0,.06);
+  backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6)}
+.pill .dot{width:8px;height:8px;border-radius:50%;background:var(--green);animation:pulse 2.4s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(52,199,89,.45)}55%{box-shadow:0 0 0 7px rgba(52,199,89,0)}}
+.pill time{font-variant-numeric:tabular-nums;color:var(--muted);font-weight:500}
+.pill b{font-variant-numeric:tabular-nums}
+
+.stage{flex:1;display:grid;min-height:0}
+.panel{grid-area:1/1;display:flex;flex-direction:column;justify-content:center;
+  opacity:0;transform:translateY(18px) scale(.985);pointer-events:none;
+  transition:opacity .45s var(--ease),transform .55s var(--spring)}
+.panel.on{opacity:1;transform:none;pointer-events:auto}
+.panel.on .rise{animation:rise .7s var(--spring) both}
+.panel.on .rise:nth-child(2){animation-delay:.06s}.panel.on .rise:nth-child(3){animation-delay:.12s}
+.panel.on .rise:nth-child(4){animation-delay:.18s}.panel.on .rise:nth-child(5){animation-delay:.24s}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.22em;color:var(--accent);margin-bottom:18px}
+h1{font-size:clamp(64px,17vw,124px);line-height:.98;letter-spacing:-.035em;font-weight:800}
+h1 .dotend{color:var(--accent)}
+.lede{margin-top:22px;font-size:clamp(18px,4.6vw,23px);line-height:1.65;color:var(--muted);max-width:26em}
+.lede b{color:var(--ink);font-weight:650}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.tags span{padding:8px 15px;border-radius:999px;background:rgba(255,255,255,.65);
+  border:1px solid var(--line);font-size:14px;font-weight:600;
+  transition:transform .35s var(--spring)}
+.tags span:active{transform:scale(.92)}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.links a{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:650;
+  font-size:16px;padding:15px 26px;border-radius:999px;min-height:52px;
+  transition:transform .35s var(--spring),box-shadow .3s var(--ease)}
+.links a:active{transform:scale(.94)}
+.links .primary{background:var(--ink);color:#fff;box-shadow:0 14px 30px rgba(0,0,0,.18)}
+.links .ghost{color:var(--ink);background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.85);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 8px 24px rgba(0,0,0,.06);
+  backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6)}
+.links svg{width:18px;height:18px;fill:currentColor;flex:none}
+
+h2{font-size:clamp(34px,9vw,52px);letter-spacing:-.025em;line-height:1.1;font-weight:800;margin-bottom:8px}
+.sub{color:var(--muted);font-size:16px;line-height:1.65;margin-bottom:26px}
+.list{background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.85);border-radius:var(--r);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 16px 40px rgba(0,0,0,.05);
+  backdrop-filter:blur(20px) saturate(1.5);-webkit-backdrop-filter:blur(20px) saturate(1.5);overflow:hidden}
+.row{display:flex;gap:18px;align-items:flex-start;padding:22px 24px}
+.row+.row{border-top:1px solid var(--line)}
+.row .no{font-size:13px;font-weight:700;color:var(--faint);font-variant-numeric:tabular-nums;padding-top:4px}
+.row h3{font-size:19px;font-weight:700;margin-bottom:5px}
+.row p{font-size:15px;line-height:1.65;color:var(--muted)}
+
+.domain{font-size:clamp(44px,12.5vw,84px);font-weight:800;letter-spacing:-.03em;line-height:1.02;word-break:break-all}
+.domain span{color:var(--accent)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:30px}
+.stat{background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.85);border-radius:22px;
+  padding:20px;box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
+.stat b{display:block;font-size:34px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--muted);font-weight:600}
+.note{margin-top:22px;color:var(--muted);font-size:15px;line-height:1.7}
+
+/* floating liquid-glass capsule nav */
+nav{position:fixed;left:50%;transform:translateX(-50%);
+  bottom:calc(18px + env(safe-area-inset-bottom));z-index:10;
+  display:flex;padding:6px;border-radius:999px;touch-action:none;user-select:none;-webkit-user-select:none;
+  background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.75);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.35),0 18px 44px rgba(0,0,0,.14);
+  backdrop-filter:blur(22px) saturate(1.8);-webkit-backdrop-filter:blur(22px) saturate(1.8)}
+nav .lens{position:absolute;top:6px;left:6px;height:calc(100% - 12px);border-radius:999px;
+  background:rgba(29,29,31,.92);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 18px rgba(0,0,0,.22);
+  transition:transform .55s var(--spring),width .55s var(--spring)}
+nav.dragging .lens{transition:none}
+nav button{position:relative;z-index:1;border:0;background:none;cursor:pointer;
+  font:inherit;font-size:15px;font-weight:600;color:var(--muted);
+  padding:13px 26px;border-radius:999px;min-height:48px;white-space:nowrap;
+  transition:color .3s var(--ease),transform .35s var(--spring)}
+nav button:active{transform:scale(.93)}
+nav button.on{color:#fff}
+nav button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+@media (max-width:420px){
+  main{padding-left:18px;padding-right:18px}
+  nav button{padding:13px 20px;font-size:14.5px}
+  .row{padding:19px 20px;gap:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
 </style>
 </head>
 <body>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
 <main>
-  <section class="hero">
-    <span class="badge"><i></i>LIKE · SERAKLY · ONLINE</span>
-    <h1>你好，我是 <span class="aka">like</span></h1>
-    <p class="tagline">折腾 <b>AI</b> 和<b>实用工具</b>，分享科技、羊毛与效率工作流。<br>加油，一直在路上。</p>
-    <div class="tags">
-      <span>AI</span><span>实用工具</span><span>科技</span><span>羊毛</span><span>效率工作流</span>
-    </div>
-    <div class="links">
-      <a class="primary" href="https://github.com/Serakly" target="_blank" rel="noopener">
-        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
-        GitHub
-      </a>
-      <a class="ghost" href="https://x.com/zero6889" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2.1h3.4l-7.4 8.5 8.7 11.5h-6.8l-5.3-7-6.1 7H2l7.9-9.1L1.5 2.1h7l4.8 6.4 5.6-6.4Zm-1.2 17.9h1.9L7.4 4H5.4l12.3 16Z"/></svg>
-        X · @zero6889
-      </a>
-    </div>
-  </section>
+  <div class="top">
+    <span class="pill"><span class="dot"></span>在线折腾中</span>
+    <span class="pill">上海 <b id="clock">--:--</b></span>
+  </div>
 
-  <section class="grid">
-    <div class="card">
-      <div class="icon">🤖</div>
-      <h2>AI 折腾</h2>
-      <p>试新模型、新工具，把真正好用的玩法记下来分享，不追热点，只留干货。</p>
-    </div>
-    <div class="card">
-      <div class="icon">🛠</div>
-      <h2>实用工具</h2>
-      <p>能真正省时间的软件和工作流。学生党预算有限，每一分钱都花在刀刃上。</p>
-    </div>
-    <div class="card">
-      <div class="icon">🚀</div>
-      <h2>一直在路上</h2>
-      <p>这个小站刚上线，内容会慢慢长出来。今天的折腾，就是明天的经验。</p>
-    </div>
-  </section>
+  <div class="stage">
+    <section class="panel on" id="p-home">
+      <p class="eyebrow rise">你好，我是</p>
+      <h1 class="rise">like<span class="dotend">.</span></h1>
+      <p class="lede rise">折腾 <b>AI</b> 和<b>实用工具</b>，分享科技、羊毛与效率工作流。加油，一直在路上。</p>
+      <div class="tags rise"><span>AI</span><span>实用工具</span><span>科技</span><span>羊毛</span><span>效率工作流</span></div>
+      <div class="links rise">
+        <a class="primary" href="https://github.com/Serakly" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+          GitHub
+        </a>
+        <a class="ghost" href="https://x.com/zero6889" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2.1h3.4l-7.4 8.5 8.7 11.5h-6.8l-5.3-7-6.1 7H2l7.9-9.1L1.5 2.1h7l4.8 6.4 5.6-6.4Zm-1.2 17.9h1.9L7.4 4H5.4l12.3 16Z"/></svg>
+          X · @zero6889
+        </a>
+      </div>
+    </section>
 
-  <section class="now">
-    <div>
-      <h2>这个小站</h2>
-      <p>2026 年 12 月 30 日上线 · 免费域名 + GitHub Pages<br>没有备案，没有服务器账单，只有折腾的心。</p>
-    </div>
-    <div class="domain">likeyu<span>.me</span></div>
-  </section>
+    <section class="panel" id="p-doing">
+      <h2 class="rise">在折腾什么</h2>
+      <p class="sub rise">不追热点，只留真正好用的。</p>
+      <div class="list rise">
+        <div class="row"><span class="no">01</span><div><h3>AI 折腾</h3><p>试新模型、新工具，把好用的玩法记下来分享。</p></div></div>
+        <div class="row"><span class="no">02</span><div><h3>实用工具</h3><p>能真正省时间的软件和工作流，预算有限，每一分都花在刀刃上。</p></div></div>
+        <div class="row"><span class="no">03</span><div><h3>羊毛与效率</h3><p>学生权益、免费额度、自动化——能薅的都安排明白。</p></div></div>
+      </div>
+    </section>
 
-  <footer><b>likeyu.me</b> · like / Serakly 的个人主页<br>AI | 实用工具 | 科技 | 羊毛 | 效率工作流</footer>
+    <section class="panel" id="p-site">
+      <p class="eyebrow rise">这个小站</p>
+      <div class="domain rise">likeyu<span>.me</span></div>
+      <div class="stats rise">
+        <div class="stat"><b id="days">–</b><span>上线天数</span></div>
+        <div class="stat"><b>¥0</b><span>服务器账单</span></div>
+      </div>
+      <p class="note rise">2026 年 12 月 30 日上线，免费域名 + GitHub Pages。没有备案，没有账单，只有折腾的心。内容会慢慢长出来。</p>
+    </section>
+  </div>
 </main>
-<script>fetch("https://stats.likeyu.me:8443/collect?p="+encodeURIComponent(location.pathname)+"&r="+encodeURIComponent(document.referrer))</script>
+
+<nav id="nav" aria-label="页面切换">
+  <span class="lens" id="lens"></span>
+  <button class="on" data-p="p-home">首页</button>
+  <button data-p="p-doing">在折腾</button>
+  <button data-p="p-site">小站</button>
+</nav>
+
+<script>
+(function(){
+  var nav=document.getElementById('nav'),lens=document.getElementById('lens'),
+      btns=[].slice.call(nav.querySelectorAll('button')),cur=0;
+  function place(i,animate){
+    var b=btns[i];
+    lens.style.width=b.offsetWidth+'px';
+    lens.style.transform='translateX('+(b.offsetLeft-6)+'px)';
+    btns.forEach(function(x,j){x.classList.toggle('on',j===i)});
+    btns.forEach(function(x,j){
+      document.getElementById(x.dataset.p).classList.toggle('on',j===i);
+    });
+    cur=i;
+  }
+  btns.forEach(function(b,i){b.addEventListener('click',function(){place(i)})});
+  /* drag the lens, spring-snap on release */
+  var drag=null;
+  nav.addEventListener('pointerdown',function(e){
+    drag={x:e.clientX,base:btns[cur].offsetLeft-6,moved:false};
+    nav.classList.add('dragging');nav.setPointerCapture(e.pointerId);
+  });
+  nav.addEventListener('pointermove',function(e){
+    if(!drag)return;
+    var dx=e.clientX-drag.x;
+    if(Math.abs(dx)>6)drag.moved=true;
+    var max=nav.clientWidth-lens.offsetWidth-12;
+    var x=Math.max(0,Math.min(max,drag.base+dx));
+    lens.style.transform='translateX('+x+'px) scaleX('+(1+Math.min(.12,Math.abs(dx)/600))+')';
+  });
+  function end(e){
+    if(!drag)return;
+    var wasDrag=drag.moved;drag=null;nav.classList.remove('dragging');
+    if(!wasDrag)return; /* plain tap: click handler decides */
+    var cx=lens.getBoundingClientRect().left+lens.offsetWidth/2,best=0,bd=1e9;
+    btns.forEach(function(b,i){
+      var r=b.getBoundingClientRect(),d=Math.abs(r.left+r.width/2-cx);
+      if(d<bd){bd=d;best=i}
+    });
+    place(best);
+  }
+  nav.addEventListener('pointerup',end);
+  nav.addEventListener('pointercancel',end);
+  window.addEventListener('resize',function(){place(cur)});
+  place(0);
+
+  function tick(){
+    try{
+      document.getElementById('clock').textContent=
+        new Intl.DateTimeFormat('zh-CN',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'Asia/Shanghai'}).format(new Date());
+    }catch(e){}
+  }
+  tick();setInterval(tick,30000);
+  var born=new Date('2026-12-30T00:00:00+08:00');
+  document.getElementById('days').textContent=
+    Math.max(1,Math.floor((Date.now()-born.getTime())/864e5)+1);
+})();
+fetch("https://stats.likeyu.me:8443/collect?p="+encodeURIComponent(location.pathname)+"&r="+encodeURIComponent(document.referrer))
+</script>
 </body>
 </html>
